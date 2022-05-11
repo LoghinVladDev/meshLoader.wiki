@@ -61,7 +61,7 @@ typedef struct {
   <li> maxWorkerThreadCount is the maximum number of threads the Instance is allowed to use for <a href="">Worker</a> objects. If value is 0, the instance will use 1/4 of the maximum processor capable concurrent threads ( logical core count ) </li>
 </ul>
 
-## Valid Usage (Implicit)
+<h2> Valid Usage (Implicit) </h2>
 <ul>
   <li> <small> MLUID-MeshLoader_InstanceCreateInfo-structureType </small> <br/>
        struuctureType <strong> must </strong> be MeshLoader_StructureType_InstanceCreateInfo
