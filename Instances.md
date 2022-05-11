@@ -5,9 +5,7 @@ Instances are represented by MeshLoader_Instance handles:
 MESH_LOADER_DEFINE_HANDLE ( MeshLoader_Instance )
 ```
 
-<p id="instanceCreateFunction"></p>
-
-To create an instance object, call:
+<a name="createInstanceFunction">To create an instance object, call:</a>
 ```c
 MeshLoader_Result MeshLoader_createInstance (
         MeshLoader_InstanceCreateInfo   const * pCreateInfo,
@@ -16,7 +14,7 @@ MeshLoader_Result MeshLoader_createInstance (
 );
 ```
 <ul>
-  <li> pCreateInfo is a pointer to a <a id="instanceCreateInfo">MeshLoader_InstanceCreateInfo</a></li>
+  <li> pCreateInfo is a pointer to a <a href="instanceCreateInfo">MeshLoader_InstanceCreateInfo</a></li>
 </ul>
 
-<p id=instanceCreateInfo></p>
+<a name="InstanceCreateInfo"></a>
