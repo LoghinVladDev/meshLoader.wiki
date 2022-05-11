@@ -14,7 +14,7 @@ MeshLoader_Result MeshLoader_createInstance (
 );
 ```
 <ul>
-  <li> pCreateInfo is a pointer to a <a href="instanceCreateInfo">MeshLoader_InstanceCreateInfo</a></li>
+  <li> pCreateInfo is a pointer to a <a href="#InstanceCreateInfo">MeshLoader_InstanceCreateInfo</a></li>
 </ul>
 
 <a name="InstanceCreateInfo"></a>
