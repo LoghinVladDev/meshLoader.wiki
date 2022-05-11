@@ -2,11 +2,13 @@
 
 In order to use the library, an instance has to be created. There is no global state for the library. All objects are created from instances.
 
+## Instance Handle
 <a name="instanceHandle"> Instances are represented by <strong> MeshLoader_Instance </strong> handles: </a>
 ```c
 MESH_LOADER_DEFINE_HANDLE ( MeshLoader_Instance )
 ```
 
+## Instance Creation
 <a name="createInstance"> To create an instance object, call: </a>
 ```c
 MeshLoader_Result MeshLoader_createInstance (
@@ -21,7 +23,7 @@ MeshLoader_Result MeshLoader_createInstance (
   <li> pInstance points to a <a href="#instanceHandle">MeshLoader_Instance</a> handle in which the resulting instance is returned. </li>
 </ul>
 
-## Valid Usage (Implicit)
+### Valid Usage (Implicit)
 <ul>
   <li> <small> MLUID-MeshLoader_createInstance-pCreateInfo-parameter </small> <br/>
        pCreateInfo <strong>must</strong> be a valid pointer to a valid <a href="#instanceCreateInfo">MeshLoader_InstanceCreateInfo</a> structure
@@ -34,7 +36,7 @@ MeshLoader_Result MeshLoader_createInstance (
   </li>
 </ul>
 
-## Return Codes
+### Return Codes
 <a href="">Success</a>
 <ul>
   <li> MeshLoader_Result_Success </li>
@@ -45,7 +47,8 @@ MeshLoader_Result MeshLoader_createInstance (
   <li> MeshLoader_Result_MutexError </li>
 </ul>
 
-<a name="instanceCreateInfo"> The <strong> MeshLoader_InstanceCreateInfo </strong> structure is defined as: </a>
+## Instance Create Info <a name="instanceCreateInfo"></a>
+The <strong> MeshLoader_InstanceCreateInfo </strong> structure is defined as:
 ```c
 typedef struct {
     MeshLoader_StructureType            structureType;
@@ -61,7 +64,7 @@ typedef struct {
   <li> maxWorkerThreadCount is the maximum number of threads the Instance is allowed to use for <a href="">Worker</a> objects. If value is 0, the instance will use 1/4 of the maximum processor capable concurrent threads ( logical core count ) </li>
 </ul>
 
-<h2> Valid Usage (Implicit) </h2>
+### Valid Usage (Implicit)
 <ul>
   <li> <small> MLUID-MeshLoader_InstanceCreateInfo-structureType </small> <br/>
        struuctureType <strong> must </strong> be MeshLoader_StructureType_InstanceCreateInfo
