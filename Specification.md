@@ -2,14 +2,14 @@
 
 In order to use the library, an instance has to be created. There is no global state for the library. All objects are created from instances.
 
-## Instance Handle
-<a name="instanceHandle"> Instances are represented by <strong> MeshLoader_Instance </strong> handles: </a>
+## Instance Handle <a name="instanceHandle"></a>
+Instances are represented by <strong> MeshLoader_Instance </strong> handles:
 ```c
 MESH_LOADER_DEFINE_HANDLE ( MeshLoader_Instance )
 ```
 
-## Instance Creation
-<a name="createInstance"> To create an instance object, call: </a>
+## Instance Creation <a name="createInstance"></a>
+To create an instance object, call: 
 ```c
 MeshLoader_Result MeshLoader_createInstance (
         MeshLoader_InstanceCreateInfo   const * pCreateInfo,
