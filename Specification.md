@@ -29,7 +29,7 @@ MeshLoader_Result MeshLoader_createInstance (
        pCreateInfo <strong>must</strong> be a valid pointer to a valid <a href="#instanceCreateInfo">MeshLoader_InstanceCreateInfo</a> structure
   </li>
   <li> <small> MLUID-MeshLoader_createInstance-pAllocationCallbacks-parameter </small> <br/>
-       If pAllocationCallbacks is not NULL, pAllocationCallbacks <strong>must</strong> be a valid pointer to a valid <a href="">MeshLoader_AllocationCallbacks</a> structure
+       If pAllocationCallbacks is not <i>NULL</i>, pAllocationCallbacks <strong>must</strong> be a valid pointer to a valid <a href="">MeshLoader_AllocationCallbacks</a> structure
   </li>
   <li> <small> MLUID-MeshLoader_createInstance-pInstance-parameter </small> <br/>
        pInstance <strong>must</strong> be a valid pointer to a <a href="#instanceHanlde">MeshLoader_Instance</a> handle
@@ -59,7 +59,7 @@ typedef struct {
 ```
 <ul>
   <li> structureType is the type of the structure. </li>
-  <li> pNext is NULL or a pointer to a structure extending this structure. </li>
+  <li> pNext is <i>NULL</i> or a pointer to a structure extending this structure. </li>
   <li> flags is reserved for future use. </li>
   <li> maxWorkerThreadCount is the maximum number of threads the Instance is allowed to use for <a href="">Worker</a> objects. If value is 0, the instance will use 1/4 of the maximum processor capable concurrent threads ( logical core count ) </li>
 </ul>
@@ -67,12 +67,12 @@ typedef struct {
 ### Valid Usage (Implicit)
 <ul>
   <li> <small> MLUID-MeshLoader_InstanceCreateInfo-structureType </small> <br/>
-       struuctureType <strong> must </strong> be MeshLoader_StructureType_InstanceCreateInfo
+       struuctureType <strong> must </strong> be <i>MeshLoader_StructureType_InstanceCreateInfo</i>
   </li>
   <li> <small> MLUID-MeshLoader_InstanceCreateInfo-pNext </small> <br/>
-       pNext <strong> must </strong> be NULL
+       pNext <strong> must </strong> be <i>NULL</i>
   </li>
   <li> <small> MLUID-MeshLoader_InstanceCreateInfo-flags </small> <br/>
-       flags <strong> must </strong> be 0
+       flags <strong> must </strong> be <i>0</i>
   </li>
 </ul>
