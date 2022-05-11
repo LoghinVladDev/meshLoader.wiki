@@ -1,4 +1,4 @@
-# Instances
+# 3. Instances
 
 In order to use the library, an instance has to be created. There is no global state for the library. All objects are created from instances.
 
