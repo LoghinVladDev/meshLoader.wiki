@@ -10,7 +10,7 @@
     </ul>
     3. <a href="https://github.com/LoghinVladDev">Initialization</a>
     <ul>
-      3.1. <a href="https://github.com/LoghinVladDev">Instances</a>
+      3.1. <a href="https://github.com/LoghinVladDev/meshLoader/wiki/Instances">Instances</a>
     </ul>
     4. <a href="https://github.com/LoghinVladDev">Jobs & Workers</a>
     <ul>
