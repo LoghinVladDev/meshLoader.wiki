@@ -1,8 +1,8 @@
-# 1. Introduction <a name="introduction"></a>
+# 1. Introduction <a id="introduction"></a>
 
-# 2. Fundamentals <a name="fundamentals"></a>
+# 2. Fundamentals <a id="fundamentals"></a>
 
-## 2.1. Environment <a name="environment"></a>
+## 2.1. Environment <a id="environment"></a>
 
 The Mesh Loader library and the Mesh Loader library specification requires and assumes the following properties of the build and runtime environment:
 
@@ -78,7 +78,7 @@ parameter passing, or object-oriented interfaces.
 
 The following base types are used / are given aliases to be used by the implementation
 
-For 8, 16, 32 and 64-bit signed and unsigned integer types, the following type definitions are used <a name="int"></a>
+For 8, 16, 32 and 64-bit signed and unsigned integer types, the following type definitions are used <a id="int"></a>
 ```C
 typedef unsigned char                   MeshLoader_uint8;
 typedef unsigned short int              MeshLoader_uint16;
@@ -91,13 +91,13 @@ typedef signed int                      MeshLoader_sint32;
 typedef signed long long int            MeshLoader_sint64;
 ```
 
-For 32 and 64-bit floating point types, the standard C types are used <a name="float"></a>
+For 32 and 64-bit floating point types, the standard C types are used <a id="float"></a>
 ```C
 float
 double
 ```
 
-For the boolean type, the following are defined. <a name="bool"></a>
+For the boolean type, the following are defined. <a id="bool"></a>
 ```C
 typedef MeshLoader_uint8                MeshLoader_bool;
 #define MeshLoader_true                 0x01U
@@ -108,12 +108,12 @@ typedef MeshLoader_uint8                MeshLoader_bool;
     <li> <code>MeshLoader_false</code> is a constant representing MeshLoader_bool <strong>False</strong> value </li>
 </ul>
 
-For representing sizes and address values, the following type is defined. <a name="size"></a>
+For representing sizes and address values, the following type is defined. <a id="size"></a>
 ```C
 typedef MeshLoader_uint64               MeshLoader_size;
 ```
 
-For representing UTF-8 formatted constant strings, the following type is defined. <a name="string"></a>
+For representing UTF-8 formatted constant strings, the following type is defined. <a id="string"></a>
 ```C
 typedef char const *                    MeshLoader_StringLiteral;
 ```
@@ -172,7 +172,7 @@ Implicit valid usage conditions:
 <li> Valid Usage for Flags
     <br/> A collection of flags is represented by a bitmask using the type <code> MeshLoader_flags </code>
 
-<a name="flags"></a>
+<a id="flags"></a>
 ```C
 typedef MeshLoader_uint32               MeshLoader_Flags;
 ```
@@ -269,7 +269,7 @@ Commands return their status via return codes that are one in two categories:
 
 All return codes in the Mesh Loader library are reported via <a href="#MeshLoader_Result">MeshLoader_Result</a> return values. The possible codes are:
 
-<a name="MeshLoader_Result"></a>
+<a id="MeshLoader_Result"></a>
 ```C
 typedef enum {
     MeshLoader_Result_Success                       = 0,
@@ -286,7 +286,7 @@ typedef enum {
 } MeshLoader_Result;
 ```
 
-<a name="successCodes"></a>
+<a id="successCodes"></a>
 Success Codes
 <ul>
     <li> <code>MeshLoader_Result_Success</code> - Command successfully completed. </li>
@@ -316,7 +316,7 @@ the name of each <a href="#MeshLoader_StructureType">MeshLoader_StructureType</a
 <code>MeshLoader_StructureType_JobsStartInfo</code>. The <code>structureType</code> must equal the enumerant's value when passed to the API.
 
 Structure types supported are described by the following:
-<a name="MeshLoader_StructureType"></a>
+<a id="MeshLoader_StructureType"></a>
 ```C
 typedef enum {
     MeshLoader_StructureType_Unknown                = 0x00000000U,
@@ -345,18 +345,17 @@ typedef enum {
 } MeshLoader_StructureType;
 ```
 
-# 3. Instances <a name="instances"></a>
+# 3. Instances <a id="instances"></a>
 
 In order to use the library, an instance has to be created. There is no global state for the library. All objects are created from instances.
 
-## 3.1. Instance Handle
-Instances ar represented by <code>MeshLoader_Instance</code> handles:
-<a name="MeshLoader_Instance"></a>
+Instances are represented by <code>MeshLoader_Instance</code> handles:
+<a id="MeshLoader_Instance"></a>
 ```c
 MESH_LOADER_DEFINE_HANDLE ( MeshLoader_Instance )
 ```
 
-## 3.2. Instance Creation <a name="MeshLoader_createInstance"></a>
+## 3.1. Instance Creation <a id="MeshLoader_createInstance"></a>
 To create an instance object, call:
 ```c
 MeshLoader_Result MeshLoader_createInstance (
@@ -371,7 +370,7 @@ MeshLoader_Result MeshLoader_createInstance (
   <li> <code>pInstance</code> points to a <a href="#MeshLoader_Instance">MeshLoader_Instance</a> handle in which the resulting instance is returned. </li>
 </ul>
 
-### 3.2.1. Valid Usage (Implicit)
+### 3.1.1. Valid Usage (Implicit)
 <ul>
   <li> <small> MLUID-MeshLoader_createInstance-pCreateInfo-parameter </small> <br/>
        <code>pCreateInfo</code> <strong>must</strong> be a valid pointer to a valid <a href="#MeshLoader_InstanceCreateInfo">MeshLoader_InstanceCreateInfo</a> structure
@@ -384,7 +383,7 @@ MeshLoader_Result MeshLoader_createInstance (
   </li>
 </ul>
 
-### 3.2.2. Return Codes
+### 3.1.2. Return Codes
 <a href="#successCodes">Success</a>
 <ul>
   <li> <code>MeshLoader_Result_Success</code> </li>
@@ -395,9 +394,9 @@ MeshLoader_Result MeshLoader_createInstance (
   <li> <code>MeshLoader_Result_MutexError</code> </li>
 </ul>
 
-## 3.3. Instance Create Info 
+## 3.2. Instance Create Info 
 The <code>MeshLoader_InstanceCreateInfo</code> structure is defined as:
-<a name="MeshLoader_InstanceCreateInfo"></a>
+<a id="MeshLoader_InstanceCreateInfo"></a>
 ```c
 typedef struct {
     MeshLoader_StructureType            structureType;
@@ -429,7 +428,7 @@ typedef struct {
 ## 3.3. Instance Create Flags
 
 The <code>MeshLoader_InstanceCreateFlags</code> type is reserved for future use.
-<a name="MeshLoader_InstanceCreateFlags"></a>
+<a id="MeshLoader_InstanceCreateFlags"></a>
 ```C
 typedef MeshLoader_Flags                MeshLoader_InstanceCreateFlags;
 ```
@@ -437,7 +436,7 @@ typedef MeshLoader_Flags                MeshLoader_InstanceCreateFlags;
 ## 3.4. Instance Destruction
 
 To destroy an instance, call:
-<a name="MeshLoader_destroyInstance"></a>
+<a id="MeshLoader_destroyInstance"></a>
 ```C
 void MeshLoader_destroyInstance (
         MeshLoader_Instance                     instance,
@@ -474,3 +473,58 @@ void MeshLoader_destroyInstance (
         <a href="#MeshLoader_AllocationCallbacks">MeshLoader_AllocationCallbacks</a> structure.
     </li>
 </ul>
+
+# 4. Jobs
+
+A Job is a description of the task that has to be computed in the background by the library in order to load a single object.
+Once created, it has to be started, and the result can be observed or fully acquired from it. The job type determines the 
+task that the Worker Thread will execute in order to load the requested file.
+
+The job types can be expanded by defining a <a href="#customJobs">Custom Job</a>.
+
+Jobs are created using an instance, and are Child objects to the used Instance. The application <strong>must</strong>, as a result
+, destroy all jobs created from an instance before destroying an instance.
+
+Jobs are represented by <code>MeshLoader_Job</code> handles:
+<a id="MeshLoader_Job"></a>
+
+```C
+MESH_LOADER_DEFINE_HANDLE ( MeshLoader_Job )
+```
+
+## 4.1. Job Lifetime & Execution
+
+Since a lot of objects have to be loaded, jobs <i>should</i> be created, started and queried in large batches. Since 
+they operate on a priority basis, there is some control over the order in which jobs will be handled and be finished.
+
+The following states are defined for a job:
+ - Ready - the job is created and awaiting launch
+ - Running - the job is being treated by a Worker or is waiting for a Worker to handle it
+ - Paused - the job is not being treated by any Worker and will not be picked up by one until it is resumed to Running
+ - Stopped - the job is not being treated by any Worker and cannot be picked up anymore until it is restarted, or is destroyed
+ - Terminated - the job is not being treated by any Worker and <i>should</i> not be restarted.
+ - Finished - the job has is finished, and its results can be observed or acquired. It can be restarted afterwards.
+ - FinishedError - the job has encountered an error, and must be cleared of its error state before being restarted, or just destroyed.
+
+The following actions are defined for interacting with a job from the API:
+ - Create
+ - Start
+ - Pause
+ - Resume
+ - Stop
+ - Terminate
+ - Destroy
+ - Get Error
+
+State Transition Table
+
+| Action / State             | Ready                       | Running                     | Paused                      | Stopped                     | Terminated | Finished                    | Finished Error              |
+|----------------------------|-----------------------------|-----------------------------|-----------------------------|-----------------------------|------------|-----------------------------|-----------------------------|
+| <strong>Create</strong>    | undefined                   | undefined                   | undefined                   | undefined                   | undefined  | undefined                   | undefined                   |
+| <strong>Start</strong>     | <strong>Running</strong>    | <strong>Running</strong>    | undefined                   | <strong>Running</strong>    | undefined  | <strong>Running</strong>    | undefined                   |
+| <strong>Pause</strong>     | undefined                   | <strong>Paused</strong>     | <strong>Paused</strong>     | <strong>Stopped</strong>    | undefined  | <strong>Finished</strong>   | undefined                   |
+| <strong>Resume</strong>    | <strong>Ready</strong>      | <strong>Running</strong>    | <strong>Running</strong>    | <strong>Stopped</strong>    | undefined  | <strong>Finished</strong>   | undefined                   |
+| <strong>Stop</strong>      | <strong>Ready</strong>      | <strong>Stopped</strong>    | <strong>Stopped</strong>    | <strong>Stopped</strong>    | undefined  | <strong>Finished</strong>   | undefined                   |
+| <strong>Terminate</strong> | <strong>Terminated</strong> | <strong>Terminated</strong> | <strong>Terminated</strong> | <strong>Terminated</strong> | undefined  | <strong>Terminated</strong> | <strong>Terminated</strong> |
+| <strong>Destroy</strong>   | undefined                   | undefined                   | undefined                   | undefined                   | undefined  | undefined                   | undefined                   |
+| <strong>Get Error</strong> | <strong>Ready</strong>      | <strong>Running</strong>    | <strong>Paused</strong>     | <strong>Stopped</strong>    | undefined  | <strong>Finished</strong>   | <strong>Ready</strong>      |
