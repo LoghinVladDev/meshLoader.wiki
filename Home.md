@@ -1,9 +1,3 @@
-<style>
-strong {
-    color:#c17733;
-}
-</style>
-
 # 1. Introduction <a id="introduction"></a>
 
 # 2. Fundamentals <a id="fundamentals"></a>
