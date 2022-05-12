@@ -294,7 +294,7 @@ Success Codes
     <li> <code>MeshLoader_Result_TooSmall</code> - A return array was too small for the result. </li>
 </ul>
 
-<a name="errorCodes"></a>
+<a id="errorCodes"></a>
 Error Codes
 <ul>
     <li> <code>MeshLoader_Result_ErrorUnknown</code> - An unknown error has occurred; either the application has provided invalid input, or an implementation failure has occurred. </li>
