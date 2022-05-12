@@ -1,3 +1,9 @@
+<style>
+strong {
+    color:#c17733;
+}
+</style>
+
 # 1. Introduction <a id="introduction"></a>
 
 # 2. Fundamentals <a id="fundamentals"></a>
@@ -27,7 +33,7 @@ This section outlines the execution model of the Mesh Loader library.
 
 The library uses a number of threads to load a number of mesh objects or other data in the background of the running application.
 The data loaded is ordered, processed and stored in Job objects. These jobs are processed by Worker objects, each worker running on
-an individual processor execution thread. 
+an individual processor execution thread.
 
 Jobs are processed in a piece-meal manner, each Worker acquiring a Job from a library Instance and processing a part of the
 loading, releasing it afterwards back to the instance. This ensures resource-safe, efficient start, pause, resume and stop capabilities.
@@ -50,7 +56,7 @@ Objects are destroyed or freed by <code>MeshLoader_destroy*</code> or by <code>M
 
 It is an application's responsibility to track the lifetime of MeshLoader objects, and not to destroy them while they are still in use.
 
-The ownership of application-owned memory is immediately acquired by any Mesh Loader command it is passed into. Ownership of such 
+The ownership of application-owned memory is immediately acquired by any Mesh Loader command it is passed into. Ownership of such
 memory <strong>must</strong> be released back to the application at the end of the duration of the command, so that the application
 <strong>can</strong> alter or free this memory as soon as all the commands that acquired it have returned.
 
@@ -313,9 +319,9 @@ Error Codes
 
 ## 2.9. Structure Types
 
-Each value corresponds to a particular structure with a <code>structureType</code> member with a matching name. As a general rule, 
+Each value corresponds to a particular structure with a <code>structureType</code> member with a matching name. As a general rule,
 the name of each <a href="#MeshLoader_StructureType">MeshLoader_StructureType</a> value is obtained by taking the name of the structure, and adding
-<code>_StructureType</code> between the <code>MeshLoader</code> and <code>_StructureName</code>. An example would be for the structure 
+<code>_StructureType</code> between the <code>MeshLoader</code> and <code>_StructureName</code>. An example would be for the structure
 <code>MeshLoader_JobsStartInfo</code>, whose associated <a href="#MeshLoader_StructureType">MeshLoader_StructureType</a> enumerant is
 <code>MeshLoader_StructureType_JobsStartInfo</code>. The <code>structureType</code> must equal the enumerant's value when passed to the API.
 
@@ -396,7 +402,7 @@ MeshLoader_Result MeshLoader_createInstance (
   <li> <code>MeshLoader_Result_MutexError</code> </li>
 </ul>
 
-## 3.2. Instance Create Info 
+## 3.2. Instance Create Info
 The <code>MeshLoader_InstanceCreateInfo</code> structure is defined as:
 <a id="MeshLoader_InstanceCreateInfo"></a>
 ```c
@@ -477,7 +483,7 @@ void MeshLoader_destroyInstance (
 # 4. Jobs
 
 A Job is a description of the task that has to be computed in the background by the library in order to load a single object.
-Once created, it has to be started, and the result can be observed or fully acquired from it. The job type determines the 
+Once created, it has to be started, and the result can be observed or fully acquired from it. The job type determines the
 task that the Worker Thread will execute in order to load the requested file.
 
 The job types can be expanded by defining a <a href="#customJobs">Custom Job</a>.
@@ -494,27 +500,27 @@ MESH_LOADER_DEFINE_HANDLE ( MeshLoader_Job )
 
 ## 4.1. Job Lifetime & Execution
 
-Since a lot of objects have to be loaded, jobs <i>should</i> be created, started and queried in large batches. Since 
+Since a lot of objects have to be loaded, jobs <i>should</i> be created, started and queried in large batches. Since
 they operate on a priority basis, there is some control over the order in which jobs will be handled and be finished.
 
 The following states are defined for a job:
- - Ready - the job is created and awaiting launch
- - Running - the job is being treated by a Worker or is waiting for a Worker to handle it
- - Paused - the job is not being treated by any Worker and will not be picked up by one until it is resumed to Running
- - Stopped - the job is not being treated by any Worker and cannot be picked up anymore until it is restarted, or is destroyed
- - Terminated - the job is not being treated by any Worker and <i>should</i> not be restarted.
- - Finished - the job has is finished, and its results can be observed or acquired. It can be restarted afterwards.
- - FinishedError - the job has encountered an error, and must be cleared of its error state before being restarted, or just destroyed.
+- Ready - the job is created and awaiting launch
+- Running - the job is being treated by a Worker or is waiting for a Worker to handle it
+- Paused - the job is not being treated by any Worker and will not be picked up by one until it is resumed to Running
+- Stopped - the job is not being treated by any Worker and cannot be picked up anymore until it is restarted, or is destroyed
+- Terminated - the job is not being treated by any Worker and <i>should</i> not be restarted.
+- Finished - the job has is finished, and its results can be observed or acquired. It can be restarted afterwards.
+- FinishedError - the job has encountered an error, and must be cleared of its error state before being restarted, or just destroyed.
 
 The following actions are defined for interacting with a job from the API:
- - Create
- - Start
- - Pause
- - Resume
- - Stop
- - Terminate
- - Destroy
- - Get Error
+- Create
+- Start
+- Pause
+- Resume
+- Stop
+- Terminate
+- Destroy
+- Get Error
 
 State Transition Table
 
@@ -574,7 +580,7 @@ MeshLoader_Result MeshLoader_createJobs (
 ## 4.3. Jobs Create Info
 
 The MeshLoader_JobsCreateInfo structure is defined as:
-<a id="MeshLoader_JobsCreateInfo></a>
+<a id="MeshLoader_JobsCreateInfo"></a>
 ```C
 typedef struct {
     MeshLoader_StructureType            structureType;
@@ -629,7 +635,7 @@ typedef enum {
 </ul>
 
 The bitmask type used in <a href="#MeshLoader_JobsCreateInfo">MeshLoader_JobsCreateInfo</a><code>::flags</code> is defined as follows:
-<a id="MeshLoader_JobCreateFlags></a>
+<a id="MeshLoader_JobCreateFlags"></a>
 ```C
 typedef MeshLoader_Flags                MeshLoader_JobsCreateFlags;
 ```
@@ -654,6 +660,27 @@ typedef struct {
   <li> <code>pNext</code> is <code>NULL</code> or a pointer to a structure extending this structure. </li>
   <li> <code>jobType</code> is an enumerant value defined by <a href="#MeshLoader_JobType">MeshLoader_JobType</a>, specifying the job's type and file format. </li>
   <li> <code>loadMode</code> is a bitmask of <a href="#MeshLoader_MeshLoadModeFlags">MeshLoader_MeshLoadModeFlags</a> indicating the load mode and operations to be done in the Job Execution. </li>
-  <li> <code>inputPath</code> is a pointer to a null-terminated UTF-8 <a href="#string">MeshLoader_String</a> which contains the path, relative to the application or absolute, of the file that is used as input data for the job.  </li>
+  <li> <code>inputPath</code> is a pointer to a null-terminated UTF-8 <a href="#string">MeshLoader_StringLiteral</a> which contains the path, relative to the application or absolute, of the file that is used as input data for the job.  </li>
   <li> <code>priority</code> is a float value specifying the priority of the Job, ranging from 0.0f (lowest) to 1.0f (highest). </li>
 </ul>
+
+## 4.4.1. Valid Usage
+
+<ul>
+    <li> <small> MLUID-MeshLoader_CreateJobInfo-pNext-00004 </small> <br/>
+        If the <code>pNext</code> chain includes a <a href="#MeshLoader_CustomJobInfo">MeshLoader_CustomJobInfo</a> structure,
+        then <code>jobType</code> <strong>must</strong> be <code>MeshLoader_JobType_Custom</code>.
+    </li>
+    <li> <small> MLUID-MeshLoader_CreateJobInfo-jobType-00005 </small> <br/>
+        If <code>jobType</code> is <code>MeshLoader_JobType_Custom</code>, the <code>pNext</code> pNext
+        structure chain <strong>must</strong> not include 
+    </li>
+</ul>
+
+## 4.4.2. Valid Usage (Implicit)
+
+<ul>
+    <li> <small> MLUID-MeshLoader_CreateJobInfo-structureType </small> <br/>
+    </li>
+</ul>
+
