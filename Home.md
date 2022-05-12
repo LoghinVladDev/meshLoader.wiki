@@ -427,15 +427,13 @@ typedef struct {
   </li>
 </ul>
 
-## 3.3. Instance Create Flags
-
 The <code>MeshLoader_InstanceCreateFlags</code> type is reserved for future use.
 <a id="MeshLoader_InstanceCreateFlags"></a>
 ```C
 typedef MeshLoader_Flags                MeshLoader_InstanceCreateFlags;
 ```
 
-## 3.4. Instance Destruction
+## 3.3. Instance Destruction
 
 To destroy an instance, call:
 <a id="MeshLoader_destroyInstance"></a>
@@ -450,7 +448,7 @@ void MeshLoader_destroyInstance (
   <li> <code>pAllocationCallbacks</code> controls memory allocation as described in the <a href="">Memory Allocation</a> chapter. </li>
 </ul>
 
-### 3.4.1. Valid Usage
+### 3.3.1. Valid Usage
 <ul>
     <li> <small> MLUID-MeshLoader_destroyInstance-instance-00001 </small> <br/>
         All child objects created using <code>instance</code> <strong>must</strong> have been destroyed prior to this call.
@@ -464,7 +462,7 @@ void MeshLoader_destroyInstance (
     </li>
 </ul>
 
-### 3.4.2. Valid Usage (Implicit)
+### 3.3.2. Valid Usage (Implicit)
 <ul>
     <li> <small> MLUID-MeshLoader_destroyInstance-instance-parameter </small> <br/>
         If <code>instance</code> is not <code>NULL</code>, <code>instance</code> <strong>must</strong> be a valid <a href="#MeshLoader_Instance">MeshLoader_Instance</a>
@@ -590,13 +588,72 @@ typedef struct {
 <ul>
   <li> <code>structureType</code> is the type of the structure. </li>
   <li> <code>pNext</code> is <code>NULL</code> or a pointer to a structure extending this structure. </li>
-  <li> <code>flags</code> is a bitmaks of <a href="#MeshLoader_JobsCreateFlagBits">MeshLoader_JobsCreateFlagBits</a> indicating the behaviour of the batch create command. </li>
+  <li> <code>flags</code> is a bitmask of <a href="#MeshLoader_JobsCreateFlagBits">MeshLoader_JobsCreateFlagBits</a> indicating the behaviour of the batch create command. </li>
   <li> <code>jobCount</code> is the unsigned integer count of the jobs to be created by this command. </li>
   <li> <code>pJobs</code> is a pointer to an array of <a href="#MeshLoader_Job">MeshLoader_Job</a>, and is the memory area where the command's output will be saved, if successful. </li>
   <li> <code>pCreateJobInfos</code> is a pointer to an array of <a href="#MeshLoader_CreateJobInfo">MeshLoader_CreateJobInfo</a> structures describing the intended behaviour of each of the jobs to be created </li>
 </ul>
 
-### 3.2.1. Valid Usage (Implicit)
+### 4.3.1. Valid Usage (Implicit)
 <ul>
+    <li> <small> MLUID-MeshLoader_JobsCreateInfo-structureType </small> <br/>
+        <code>structureType</code> <strong>must</strong> be <code>MeshLoader_StructureType_JobsCreateInfo</code>.
+    </li>
+    <li> <small> MLUID-MeshLoader_JobsCreateInfo-pNext </small> <br/>
+        <code>pNext</code> <strong>must</strong> be <code>NULL</code>.
+    </li>
+    <li> <small> MLUID-MeshLoader_JobsCreateInfo-flags </small> <br/>
+        <code>flags</code> <strong>must</strong> be a valid combination of <a href="#MeshLoader_JobsCreateFlagBits">MeshLoader_JobsCreateFlagBits</a> values.
+    </li>
+    <li> <small> MLUID-MeshLoader_JobsCreateInfo-jobCount </small> <br/>
+        <code>jobCount</code> <strong>must</strong> be greated than <code>0</code>.
+    </li>
+    <li> <small> MLUID-MeshLoader_JobsCreateInfo-pJobs </small> <br/>
+        <code>pJobs</code> <strong>must</strong> be a valid pointer to an array of valid <code>jobCount</code> <a href="#MeshLoader_Job">MeshLoader_Job</a> handles.
+    </li>
+    <li> <small> MLUID-MeshLoader_JobsCreateInfo-pCreateJobInfos </small> <br/>
+        <code>pCreateJobInfos</code> <strong>must</strong> be a valid pointer to an array of valid <code>jobCount</code> <a href="#MeshLoader_CreateJobInfo">MeshLoader_CreateJobInfo</a> structures.
+    </li>
 </ul>
 
+Bits that can be set in <a href="#MeshLoader_JobsCreateInfo">MeshLoader_JobsCreateInfo</a><code>::flags</code>, specifying creation usage of the Jobs, are:
+<a id="MeshLoader_JobCreateFlagBits"></a>
+```C
+typedef enum {
+    MeshLoader_JobsCreateFlag_ContinueIfError       = 0x00000001U,
+} MeshLoader_JobsCreateFlagBits;
+```
+<ul>
+    <li> <code>MeshLoader_JobsCreateFlag_ContinueIfError</code> specifies that, if a job creation fails, the other jobs will proceed to be created, and the subsequent failed creations will result
+        in a <code>NULL</code> handle stored for the respective jobs inside the <a href="#MeshLoader_JobsCreateInfo">MeshLoader_JobsCreateInfo</a><code>::pJobs</code> array. </li>
+</ul>
+
+The bitmask type used in <a href="#MeshLoader_JobsCreateInfo">MeshLoader_JobsCreateInfo</a><code>::flags</code> is defined as follows:
+<a id="MeshLoader_JobCreateFlags></a>
+```C
+typedef MeshLoader_Flags                MeshLoader_JobsCreateFlags;
+```
+
+## 4.4. Create Job Info
+
+The MeshLoader_CreateJobInfo is defined as:
+<a id="MeshLoader_CreateJobInfo"></a>
+```C
+typedef struct {
+    MeshLoader_StructureType            structureType;
+    void                        const * pNext;
+    MeshLoader_JobType                  jobType;
+    MeshLoader_MeshLoadModeFlags        loadMode;
+    MeshLoader_StringLiteral            inputPath;
+    float                               priority;
+} MeshLoader_CreateJobInfo;
+```
+
+<ul>
+  <li> <code>structureType</code> is the type of the structure. </li>
+  <li> <code>pNext</code> is <code>NULL</code> or a pointer to a structure extending this structure. </li>
+  <li> <code>jobType</code> is an enumerant value defined by <a href="#MeshLoader_JobType">MeshLoader_JobType</a>, specifying the job's type and file format. </li>
+  <li> <code>loadMode</code> is a bitmask of <a href="#MeshLoader_MeshLoadModeFlags">MeshLoader_MeshLoadModeFlags</a> indicating the load mode and operations to be done in the Job Execution. </li>
+  <li> <code>inputPath</code> is a pointer to a null-terminated UTF-8 <a href="#string">MeshLoader_String</a> which contains the path, relative to the application or absolute, of the file that is used as input data for the job.  </li>
+  <li> <code>priority</code> is a float value specifying the priority of the Job, ranging from 0.0f (lowest) to 1.0f (highest). </li>
+</ul>
