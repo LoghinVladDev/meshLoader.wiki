@@ -518,13 +518,13 @@ The following actions are defined for interacting with a job from the API:
 
 State Transition Table
 
-| Action / State             | Ready                       | Running                     | Paused                      | Stopped                     | Terminated | Finished                    | Finished Error              |
-|----------------------------|-----------------------------|-----------------------------|-----------------------------|-----------------------------|------------|-----------------------------|-----------------------------|
-| <strong>Create</strong>    | undefined                   | undefined                   | undefined                   | undefined                   | undefined  | undefined                   | undefined                   |
-| <strong>Start</strong>     | <strong>Running</strong>    | <strong>Running</strong>    | undefined                   | <strong>Running</strong>    | undefined  | <strong>Running</strong>    | undefined                   |
-| <strong>Pause</strong>     | undefined                   | <strong>Paused</strong>     | <strong>Paused</strong>     | <strong>Stopped</strong>    | undefined  | <strong>Finished</strong>   | undefined                   |
-| <strong>Resume</strong>    | <strong>Ready</strong>      | <strong>Running</strong>    | <strong>Running</strong>    | <strong>Stopped</strong>    | undefined  | <strong>Finished</strong>   | undefined                   |
-| <strong>Stop</strong>      | <strong>Ready</strong>      | <strong>Stopped</strong>    | <strong>Stopped</strong>    | <strong>Stopped</strong>    | undefined  | <strong>Finished</strong>   | undefined                   |
-| <strong>Terminate</strong> | <strong>Terminated</strong> | <strong>Terminated</strong> | <strong>Terminated</strong> | <strong>Terminated</strong> | undefined  | <strong>Terminated</strong> | <strong>Terminated</strong> |
-| <strong>Destroy</strong>   | undefined                   | undefined                   | undefined                   | undefined                   | undefined  | undefined                   | undefined                   |
-| <strong>Get Error</strong> | <strong>Ready</strong>      | <strong>Running</strong>    | <strong>Paused</strong>     | <strong>Stopped</strong>    | undefined  | <strong>Finished</strong>   | <strong>Ready</strong>      |
+| Action/State                    | Ready                       | Running                     | Paused                      | Stopped                     | Terminated | Finished                    | Finished Error              |
+|---------------------------------|-----------------------------|-----------------------------|-----------------------------|-----------------------------|------------|-----------------------------|-----------------------------|
+| <strong>Create</strong>         | undefined                   | undefined                   | undefined                   | undefined                   | undefined  | undefined                   | undefined                   |
+| <strong>Start</strong>          | <strong>Running</strong>    | <strong>Running</strong>    | undefined                   | <strong>Running</strong>    | undefined  | <strong>Running</strong>    | undefined                   |
+| <strong>Pause</strong>          | undefined                   | <strong>Paused</strong>     | <strong>Paused</strong>     | <strong>Stopped</strong>    | undefined  | <strong>Finished</strong>   | undefined                   |
+| <strong>Resume</strong>         | <strong>Ready</strong>      | <strong>Running</strong>    | <strong>Running</strong>    | <strong>Stopped</strong>    | undefined  | <strong>Finished</strong>   | undefined                   |
+| <strong>Stop</strong>           | <strong>Ready</strong>      | <strong>Stopped</strong>    | <strong>Stopped</strong>    | <strong>Stopped</strong>    | undefined  | <strong>Finished</strong>   | undefined                   |
+| <strong>Terminate</strong>      | <strong>Terminated</strong> | <strong>Terminated</strong> | <strong>Terminated</strong> | <strong>Terminated</strong> | undefined  | <strong>Terminated</strong> | <strong>Terminated</strong> |
+| <strong>Destroy</strong>        | undefined                   | undefined                   | undefined                   | undefined                   | undefined  | undefined                   | undefined                   |
+| <strong>Get Error</strong>      | <strong>Ready</strong>      | <strong>Running</strong>    | <strong>Paused</strong>     | <strong>Stopped</strong>    | undefined  | <strong>Finished</strong>   | <strong>Ready</strong>      |
