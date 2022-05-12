@@ -275,6 +275,7 @@ typedef enum {
     MeshLoader_Result_Success                       = 0,
     MeshLoader_Result_NotReady                      = 1,
     MeshLoader_Result_TooSmall                      = 2,
+    MeshLoader_Result_JobNotStarted                 = 3,
     MeshLoader_Result_ErrorUnknown                  = -1,
     MeshLoader_Result_IllegalArgument               = -2,
     MeshLoader_Result_TooManyObjects                = -3,
@@ -283,6 +284,7 @@ typedef enum {
     MeshLoader_Result_PriorityQueueEmpty            = -6,
     MeshLoader_Result_PriorityQueueFull             = -7,
     MeshLoader_Result_ResourceNotFound              = -8,
+    MeshLoader_Result_JobExecutionFailed            = -9,
 } MeshLoader_Result;
 ```
 
@@ -292,6 +294,7 @@ Success Codes
     <li> <code>MeshLoader_Result_Success</code> - Command successfully completed. </li>
     <li> <code>MeshLoader_Result_NotReady</code> - An operation has not been yet completed. </li>
     <li> <code>MeshLoader_Result_TooSmall</code> - A return array was too small for the result. </li>
+    <li> <code>MeshLoader_Result_JobNotStarted</code> - A job that should be in Running or Higher state is only in Ready state. </li>
 </ul>
 
 <a id="errorCodes"></a>
@@ -305,6 +308,7 @@ Error Codes
     <li> <code>MeshLoader_Result_PriorityQueueEmpty</code> - The implementation failed to remove an element from an implementation Priority Queue. This <strong>must</strong> not be returned by a release variant library. </li>
     <li> <code>MeshLoader_Result_PriorityQueueFull</code> - The implementation failed to add an element to an implementation Priority Queue. This <strong>must</strong> not be returned by a release variant library. </li>
     <li> <code>MeshLoader_Result_ResourceNotFound</code> - A given resource could not be located by the implementation. This can be applied extensively, such as when an invalid path is given. This <strong>must</strong> not be returned by a release variant library.</li>
+    <li> <code>MeshLoader_Result_JobExecutionFailed</code> - A job failed during runtime execution, and was detected at this function call. </li>
 </ul>
 
 ## 2.9. Structure Types
@@ -332,13 +336,11 @@ typedef enum {
     MeshLoader_StructureType_JobsStopInfo           = 0x00000007U,
     MeshLoader_StructureType_JobsTerminateInfo      = 0x00000008U,
     MeshLoader_StructureType_JobsQueryInfo          = 0x00000009U,
-    MeshLoader_StructureType_JobsGetResultInfo      = 0x0000000AU,
 
-    MeshLoader_StructureType_CreateJobInfo          = 0x0000000BU,
-    MeshLoader_StructureType_QueryJobInfo           = 0x00000011U,
-    MeshLoader_StructureType_JobResult              = 0x00000012U,
+    MeshLoader_StructureType_CreateJobInfo          = 0x00000010U,
+    MeshLoader_StructureType_QueryJobInfo           = 0x0000000AU,
 
-    MeshLoader_StructureType_AllocationNotification = 0x00000013U,
+    MeshLoader_StructureType_AllocationNotification = 0x0000000CU,
 
     MeshLoader_StructureType_JobData                = 0x00001000U,
     MeshLoader_StructureType_CustomJobInfo          = 0x00001001U,
@@ -528,3 +530,73 @@ State Transition Table
 | <strong>Terminate</strong>      | <strong>Terminated</strong> | <strong>Terminated</strong> | <strong>Terminated</strong> | <strong>Terminated</strong> | undefined  | <strong>Terminated</strong> | <strong>Terminated</strong> |
 | <strong>Destroy</strong>        | undefined                   | undefined                   | undefined                   | undefined                   | undefined  | undefined                   | undefined                   |
 | <strong>Get Error</strong>      | <strong>Ready</strong>      | <strong>Running</strong>    | <strong>Paused</strong>     | <strong>Stopped</strong>    | undefined  | <strong>Finished</strong>   | <strong>Ready</strong>      |
+
+## 4.2. Job Creation
+
+To create a number of Job objects, call:
+<a id="MeshLoader_createJobs"></a>
+```C
+MeshLoader_Result MeshLoader_createJobs (
+        MeshLoader_Instance                     instance,
+        MeshLoader_JobsCreateInfo       const * pCreateInfo,
+        MeshLoader_AllocationCallbacks  const * pAllocationCallbacks
+);
+```
+<ul>
+    <li> <code>instance</code> is a handle of a <i>valid</i> <code>MeshLoader_Instance</code> handle previously created with <a href="#MeshLoader_createInstance">MeshLoader_createInstance</a>. </li>
+    <li> <code>pCreateInfo</code> is a pointer to a <a href="#MeshLoader_JobsCreateInfo">MeshLoader_JobsCreateInfo</a> structure controlling the creation of this batch of jobs. </li>
+    <li> <code>pAllocationCallbacks</code> controls memory allocation as described in the <a href="">Memory Allocation</a> chapter. </li>
+</ul>
+
+### 4.2.1. Valid Usage (Implicit)
+<ul>
+    <li> <small> MLUID-MeshLoader_createJobs-instance </small> <br/>
+        <code>instance</code> <strong>must</strong> be a valid <a href="#MeshLoader_Instance">MeshLoader_Instance</a> handle.
+    </li>
+    <li> <small> MLUID-MeshLoader_createJobs-pCreateInfo </small> <br/>
+        <code>pCreateInfo</code> <strong>must</strong> be a valid pointer to a valid <a href="#MeshLoader_JobsCreateInfo">MeshLoader_JobsCreateInfo</a> structure.
+    </li>
+    <li> <small> MLUID-MeshLoader_createJobs-pAllocationCallbacks </small> <br/>
+        If <code>pAllocationCallbacks</code> is not <code>NULL</code>, <code>pAllocationCallbacks</code> <strong>must</strong> be a valid pointer
+        to a valid <a href="#MeshLoader_AllocationCallbacks">MeshLoader_AllocationCallbacks</a> structure.
+    </li>
+</ul>
+
+### 4.2.2. Return Codes
+<a href="#successCodes">Success</a>
+<ul>
+  <li> <code>MeshLoader_Result_Success</code> </li>
+</ul>
+<a href="#errorCodes">Failure</a>
+<ul>
+  <li> <code>MeshLoader_Result_OutOfMemory</code> </li>
+  <li> <code>MeshLoader_Result_MutexError</code> </li>
+</ul>
+
+## 4.3. Jobs Create Info
+
+The MeshLoader_JobsCreateInfo structure is defined as:
+<a id="MeshLoader_JobsCreateInfo></a>
+```C
+typedef struct {
+    MeshLoader_StructureType            structureType;
+    void                        const * pNext;
+    MeshLoader_JobsCreateFlags          flags;
+    MeshLoader_uint32                   jobCount;
+    MeshLoader_Job                    * pJobs;
+    MeshLoader_CreateJobInfo    const * pCreateJobInfos;
+} MeshLoader_JobsCreateInfo;
+```
+<ul>
+  <li> <code>structureType</code> is the type of the structure. </li>
+  <li> <code>pNext</code> is <code>NULL</code> or a pointer to a structure extending this structure. </li>
+  <li> <code>flags</code> is a bitmaks of <a href="#MeshLoader_JobsCreateFlagBits">MeshLoader_JobsCreateFlagBits</a> indicating the behaviour of the batch create command. </li>
+  <li> <code>jobCount</code> is the unsigned integer count of the jobs to be created by this command. </li>
+  <li> <code>pJobs</code> is a pointer to an array of <a href="#MeshLoader_Job">MeshLoader_Job</a>, and is the memory area where the command's output will be saved, if successful. </li>
+  <li> <code>pCreateJobInfos</code> is a pointer to an array of <a href="#MeshLoader_CreateJobInfo">MeshLoader_CreateJobInfo</a> structures describing the intended behaviour of each of the jobs to be created </li>
+</ul>
+
+### 3.2.1. Valid Usage (Implicit)
+<ul>
+</ul>
+
