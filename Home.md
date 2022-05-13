@@ -232,8 +232,8 @@ The <code>MeshLoader_BaseInStructure</code> can be used to facilitate iterating 
 ```C
 
 typedef struct MeshLoader_BaseOutStructure {
-    MeshLoader_StructureType                    structureType;
-    struct MeshLoader_BaseOutStructure        * pNext;
+MeshLoader_StructureType                    structureType;
+struct MeshLoader_BaseOutStructure        * pNext;
 } MeshLoader_BaseOutStructure;
 ```
 
@@ -652,7 +652,7 @@ typedef struct {
 <ul>
   <li> <code>structureType</code> is the type of the structure. </li>
   <li> <code>pNext</code> is <code>NULL</code> or a pointer to a structure extending this structure. </li>
-  <li> <code>jobType</code> is an enumerant value defined by <a href="#MeshLoader_JobType">MeshLoader_JobType</a>, specifying the job's type and file format. </li>
+  <li> <code>jobType</code> is a <a href="#MeshLoader_JobType">MeshLoader_JobType</a> value specifying the job's type and file format. </li>
   <li> <code>loadMode</code> is a bitmask of <a href="#MeshLoader_MeshLoadModeFlags">MeshLoader_MeshLoadModeFlags</a> indicating the load mode and operations to be done in the Job Execution. </li>
   <li> <code>inputPath</code> is a pointer to a null-terminated UTF-8 <a href="#string">MeshLoader_StringLiteral</a> which contains the path, relative to the application or absolute, of the file that is used as input data for the job.  </li>
   <li> <code>priority</code> is a float value specifying the priority of the Job, ranging from 0.0f (lowest) to 1.0f (highest). </li>
@@ -675,6 +675,20 @@ typedef struct {
 
 <ul>
     <li> <small> MLUID-MeshLoader_CreateJobInfo-structureType </small> <br/>
+        <code>structureType</code> <strong>must</strong> be <code>MeshLoader_StructureType_CreateJobInfo</code>.
+    </li>
+    <li> <small> MLUID-MeshLoader_CreateJobInfo-pNext </small> <br/>
+        Each <code>pNext</code> member of any structure (including this one) in the <code>pNext</code> chain <strong>must</strong>
+        be either <code>NULL</code> or a pointer to a valid instance of <a href="#MeshLoader_CustomJobInfo">MeshLoader_CustomJobInfo</a>.
+    </li>
+    <li> <small> MLUID-MeshLoader_CreateJobInfo-loadMode </small> <br/>
+        <code>loadMode</code> <strong>must</strong> be a valid combination of <a href="#MeshLoader_JobLoadModeFlagBits">MeshLoader_JobLoadModeFlagBits</a> values.
+    </li>
+    <li> <small> MLUID-MeshLoader_CreateJobInfo-inputPath </small> <br/>
+        <code>inputPath</code> <strong>must</strong> be a valid pointer to a null-terminated UTF-8 string.
+    </li>
+    <li> <small>MLUID-MeshLoader_CreateJobInfo-priority</small> <br/>
+        <code>priority</code> must be greater than 0.0f and less or equal than 1.0f.
     </li>
 </ul>
 
