@@ -1,1 +1,1 @@
-Wiki moved to https://loghinvladdev.github.io/pages/meshLoaderSpecification.html
+Specification moved to https://loghinvladdev.github.io/pages/meshLoaderSpecification.html
